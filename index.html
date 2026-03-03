@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Termo de Cessão</title>
+
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        font-family: 'Times New Roman', serif;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px;
+      }
+      .block {
+        display: block;
+      }
+
+      .flex {
+        display: flex;
+      }
+
+      .gap {
+        gap: 5px;
+      }
+
+      .flex-col {
+        flex-direction: column;
+      }
+
+      .font-config {
+        font-weight: bold;
+      }
+
+      .title {
+        font-size: 18px;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        border: solid 1px #000;
+        padding: 10px;
+      }
+
+      .container-flex {
+        display: flex;
+        justify-content: space-between;
+      }
+      .container-flex-col {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 50px;
+      }
+      .content-flex {
+        display: flex;
+        justify-items: center;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .info-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .info-title {
+        font-weight: 600;
+        font-size: 16px;
+        width: 100px;
+      }
+      .info-text {
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .info-content {
+        display: flex;
+        justify-items: center;
+        align-items: center;
+        gap: 50px;
+        height: 25px;
+      }
+      .info-acquisition {
+        display: flex;
+        font-weight: 600;
+        font-size: 14px;
+        gap: 25px;
+        margin-top: 25px;
+      }
+      .info-account {
+        font-size: 14px;
+      }
+
+      .content-description {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .margin-top {
+        margin-top: 25px;
+      }
+
+      .center-horizontal {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .signature-section {
+        padding: 10px 100px 100px 100px;
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .signature-company {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .signature-title {
+        font-weight: bold;
+      }
+
+      .signature-row {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .signature-col {
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .line {
+        border-bottom: 1px solid #000;
+        width: 100%;
+        height: 20px;
+      }
+
+      .testemunhas-title {
+        text-align: center;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+
+      .testemunhas-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      .testemunha-col {
+        width: 45%;
+      }
+
+      .anexo-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .anexo-header div {
+        width: 33%;
+      }
+
+      .anexo-header .center {
+        text-align: center;
+      }
+
+      .anexo-header .right {
+        text-align: right;
+      }
+
+      .anexo-date {
+        text-align: center;
+        margin: 20px 0;
+        font-weight: bold;
+      }
+
+      .party-info {
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      .party-info strong {
+        display: inline-block;
+        width: 100px;
+      }
+
+      .anexo-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      .anexo-table th {
+        border-bottom: 2px solid #000;
+        padding: 6px;
+        text-align: left;
+      }
+
+      .anexo-table td {
+        border-bottom: 1px solid #000;
+        padding: 6px;
+      }
+
+      .anexo-table th:nth-child(n + 3),
+      .anexo-table td:nth-child(n + 3) {
+        text-align: center;
+      }
+
+      .anexo-footer {
+        border: 2px solid #000;
+        border-top: none;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="page">
+      <div class="container-flex">
+        <div class="content-flex">
+          <h1 class="title">TERMO DE CESSÃO N.º</h1>
+          <span>{{Number}} / {{Year}}</span>
+        </div>
+        <span class="content-flex">REFERENTE AO</span>
+        <div class="content-flex">
+          <h1 class="title">CONTRATO DE CESSÃO N</h1>
+          <span>0004 / 2007</span>
+        </div>
+      </div>
+      <div class="container-flex-col">
+        <aside class="info-card">
+          <div class="info-content">
+            <h2 class="info-title">Cedente:</h2>
+            <span>{{AssignorLegalName}}</span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">Endereço:</h2>
+            <span>{{AssignorAddress}} </span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">CNPJ/MF</h2>
+            <span>{{AssignorTaxRegistration}}</span>
+          </div>
+        </aside>
+        <aside class="info-card">
+          <div class="info-content">
+            <h2 class="info-title">Cessionário:</h2>
+            <span>{{AssignorLegalName}}</span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">Endereço:</h2>
+            <span>{{AssignorAddress}} </span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">CNPJ/MF</h2>
+            <span>{{AssignorTaxRegistration}}</span>
+          </div>
+        </aside>
+
+        <aside class="info-card">
+          <div class="info-content">
+            <h2 class="info-title">Administrador:</h2>
+            <span>{{AssignorLegalName}}</span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">Endereço:</h2>
+            <span>{{AssignorAddress}} </span>
+          </div>
+          <div class="info-content">
+            <h2 class="info-title">CNPJ/MF</h2>
+            <span>{{AssignorTaxRegistration}}</span>
+          </div>
+        </aside>
+      </div>
+      <div class="flex flex-col gap">
+        <aside class="info-acquisition">
+          <span>Preço de Aquisição/Valor Negociado: </span>
+          <span>{{TotalAcquisitionValue}}</span>
+        </aside>
+        <span class="block"
+          >Conta corrente em que o valor líquido (acima) será creditado</span
+        >
+        <span class="block font-config"
+          >BANCO: {{BankCode}} - {{BankName}} - Agência:{{BankAgency}} C/C:
+          {{BankAccount}} {{AssignorLegalName}}</span
+        >
+      </div>
+
+      <div class="content-description margin-top">
+        <span
+          >Pelo presente instrumento particular e na melhor forma de direito, o
+          Cedente e o Cessionário acima qualificados, ambos devidamente
+          representados (doravante conjuntamente denominados “Partes”) e, ainda,
+          o Administrador do Fundo, também acima qualificado e devidamente
+          representado, resolvem, de forma irrevogável e irretratável, celebrar
+          o presente Termo de Cessão, que se regerá pelas cláusulas e condições
+          a seguir especificadas:
+        </span>
+        <span
+          >1. Os termos não definidos no presente Termo de Cessão terão os
+          significados a eles atribuídos no Contrato de Cessão de Direitos
+          Creditórios e Outras Avenças (“Contrato”). Todas as condições
+          relativas à presente cessão que não estiverem expressamente
+          estabelecidas neste Termo de Cess ão encontram-se descritas no
+          Contrato.
+        </span>
+        <span
+          >2. Pelo presente Termo de Cessão, o Cedente cede e transfere ao
+          Cessionário, sem direito de regresso ou coobrigação do Cedente e, os
+          Direitos Creditórios descritos na Relação de Direitos Creditórios
+          Cedidos, conforme descritos no anexo ao presente Termo de Cessão, pelo
+          Preço de Aquisição/Valor Negociado acima especificado, mediante cr
+          édito na Conta Corrente acima indicada, conforme o caso, pelo que o
+          Cedente dar á ao Fundo a mais ampla, geral, irrevogável e irretratável
+          quitação, para nada mais reclamar, seja a que tempo e título for.
+        </span>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content-description">
+        <span
+          >3. As Partes e o Administrador comprometem-se a tomar as medidas
+          necessárias e cabíveis conforme previsto na Circular BACEN n.º
+          2.852/98, na Instrução CVM n.º 301/99 e posteriores alterações, com a
+          finalidade de prevenir e combater as atividades relacionadas com os
+          crimes de “lavagem de dinheiro” ou ocultação de bens, direitos e
+          valores identificados pela Lei n.º 9.613/98.
+        </span>
+        <span
+          >4. A presente cessão é feita em caráter irrevogável e irretratável,
+          excluída expressamente a cláusula de arrependimento e obriga as
+          Partes, seus sucessores a qualquer título.
+        </span>
+        <span
+          >5. O presente Termo de Cessão será regido e interpretado em
+          conformidade com as leis da Rep ública Federativa do Brasil
+        </span>
+        <span
+          >6. As Partes, pelo presente Termo de Cessão, irrevogavelmente
+          concordam em submeter ao Foro da Cidade de Osasco , quaisquer
+          divergências que venham a resultar do presente Termo de Cess ão, com a
+          renúncia de qualquer outro, por mais privilegiado que seja.
+        </span>
+        <span
+          >As Partes assinam o presente Termo de Cessão em 3 (três) vias, cada
+          qual com o mesmo teor e para um único propósito e efeito, na presença
+          das duas testemunhas abaixo assinadas.
+        </span>
+      </div>
+      <div class="center-horizontal margin-top">
+        <span>São Paulo, {{DocumentDate}}.</span>
+      </div>
+      <div class="signature-section">
+        <div class="signature-company">
+          <div class="signature-title">{{AssignorLegalName}}</div>
+
+          <div class="signature-row">
+            <div class="signature-col">
+              <div class="line">1.</div>
+              <div><strong>Por:</strong> {{AssignorRepresentative1Name}}</div>
+              <div>
+                <strong>CPF:</strong> {{AssignorRepresentative1TaxRegistration}}
+              </div>
+              <div><strong>Cedente</strong></div>
+            </div>
+
+            <div class="signature-col">
+              <div class="line">2.</div>
+              <div><strong>Por:</strong> {{AssignorRepresentative2Name}}</div>
+              <div>
+                <strong>CPF:</strong> {{AssignorRepresentative2TaxRegistration}}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="signature-company">
+          <div class="signature-title">{{AssigneeLegalName}}</div>
+
+          <div class="signature-row">
+            <div class="signature-col">
+              <div class="line">1.</div>
+              <div><strong>Por:</strong></div>
+              <div><strong>Cessionário</strong></div>
+            </div>
+
+            <div class="signature-col">
+              <div class="line">2.</div>
+              <div><strong>Por:</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testemunhas-title">Testemunhas:</div>
+
+        <div class="testemunhas-row">
+          <div class="testemunha-col">
+            <div><strong>Nome:</strong> ___________________________</div>
+            <div><strong>CPF:</strong></div>
+            <div><strong>RG:</strong></div>
+          </div>
+
+          <div class="testemunha-col">
+            <div><strong>Nome:</strong> ___________________________</div>
+            <div><strong>CPF:</strong></div>
+            <div><strong>RG:</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="anexo-header">
+        <div>Anexo ao Termo de Cessão n.º {{Number}} / {{Year}}</div>
+
+        <div class="center">REFERENTE AO</div>
+
+        <div class="right">CONTRATO DE CESSÃO Nº 0004 / 2007</div>
+      </div>
+
+      <div class="anexo-date">Data: {{DocumentDate}}.</div>
+
+      <div class="party-info">
+        <div><strong>Cedente:</strong> {{AssignorLegalName}}</div>
+        <div><strong>CNPJ:</strong> {{AssignorTaxRegistration}}</div>
+      </div>
+
+      <div class="party-info">
+        <div><strong>Cessionário:</strong> {{AssigneeLegalName}}</div>
+        <div><strong>CNPJ:</strong> {{AssigneeTaxRegistration}}</div>
+      </div>
+
+      <table class="anexo-table">
+        <thead>
+          <tr>
+            <th>Nº do Título</th>
+            <th>Nome do Devedor</th>
+            <th>Data de Emissão</th>
+            <th>Data de Vencimento</th>
+            <th>Valor de Face (R$)</th>
+            <th>Valor de Aquisição</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>{{Bond.Invoice}}</td>
+            <td>{{Bond.DebtorLegalName}}</td>
+            <td>{{Bond.EmittedAt}}</td>
+            <td>{{Bond.ExpireAt}}</td>
+            <td>{{Bond.FaceValue}}</td>
+            <td>{{Bond.AcquisitionValue}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="anexo-footer">
+        <div>Quantidade de Títulos: {{BondQuantity}}</div>
+
+        <div>TOTAIS:</div>
+
+        <div>{{TotalFace}}</div>
+
+        <div>{{TotalAcquisitionValue}}</div>
+      </div>
+    </section>
+  </body>
+</html>
